@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://parratamayojuandiego777-beep.github.io/cine-pelis/sitemap.xml
