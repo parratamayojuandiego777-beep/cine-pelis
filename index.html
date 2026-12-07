@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cine-pelis · Cartelera de películas, videos y reseñas</title>
+  <meta name="description" content="Cartelera Cine-pelis: estrenos, trailers, horarios y reseñas de la comunidad. Elige tu película, día y hora y compra tus boletos online.">
+
+  <!-- Open Graph (para compartir en redes sociales) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cine-pelis · Cartelera de películas, videos y reseñas">
+  <meta property="og:description" content="Cartelera Cine-pelis: estrenos, trailers, horarios y reseñas de la comunidad. Elige tu película, día y hora y compra tus boletos online.">
+  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/en/9/98/Coco_%282017_film%29_poster.jpg">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ FONDO DECORATIVO: PEDAZOS DE PELICULA ============ -->
+  <div class="fondo" aria-hidden="true">
+    <span class="fondo-glow"></span>
+    <span class="tira tira-1"></span>
+    <span class="tira tira-2"></span>
+    <span class="tira tira-3"></span>
+    <span class="pedazo pedazo-clapper"></span>
+    <span class="pedazo pedazo-reel"></span>
+    <span class="pedazo pedazo-strip"></span>
+    <span class="pedazo pedazo-ticket"></span>
+    <span class="pedazo pedazo-play"></span>
+    <span class="pedazo pedazo-star"></span>
+  </div>
+
+  <div class="card" id="top">
+
+    <!-- ============ CABECERA ============ -->
+    <header class="header">
+      <span class="header-izq" aria-hidden="true"></span>
+
+      <h1 class="titulo">Cine-pelis</h1>
+
+      <div class="header-der">
+        <input class="buscador" type="search" id="buscador"
+               placeholder="buscar pelicula..." aria-label="Buscar pelicula" autocomplete="off">
+
+        <nav class="formas" aria-label="Navegacion principal">
+          <a class="forma forma-c" href="#video" title="video" aria-label="Ir a video"></a>
+          <a class="forma forma-r" href="#cartelera" title="cartelera" aria-label="Ir a cartelera"></a>
+          <a class="forma forma-d" href="#resenas" title="resenas" aria-label="Ir a resenas"></a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ============ TEXTO INFORMATIVO ============ -->
+    <p class="banner" id="banner" role="status" aria-live="polite">texto informativo</p>
+
+    <!-- ============ CARTELERA ============ -->
+    <section class="cartelera" id="cartelera" aria-label="Cartelera">
+      <div class="grid" id="grid">
+
+        <aside class="lista" id="generos" aria-label="Filtrar por genero">
+          <!-- los enlaces de genero los genera app.js -->
+        </aside>
+
+        <!-- las tarjetas las genera app.js -->
+      </div>
+
+      <p class="contador" id="contador"></p>
+      <p class="aviso" id="aviso" hidden>no se encontraron peliculas</p>
+    </section>
+
+    <!-- ============ VIDEO DE LA PELICULA SELECCIONADA ============ -->
+    <section class="seccion" id="video" aria-label="Video destacado">
+      <div class="video">
+        <video id="player" autoplay muted loop playsinline preload="metadata">
+          Tu navegador no soporta video HTML5.
+        </video>
+        <p class="video-error" id="video-error">no se pudo cargar el video<br>verifica tu conexion a internet</p>
+      </div>
+
+      <div class="ficha">
+        <h2 class="ficha-titulo" id="peli-titulo">-</h2>
+        <p class="ficha-meta" id="peli-meta">-</p>
+        <p class="ficha-sinopsis" id="peli-sinopsis">-</p>
+      </div>
+    </section>
+
+    <!-- ============ REDES SOCIALES ============ -->
+    <nav class="sociales" aria-label="Redes sociales">
+      <a class="social wa" id="share-wa" href="#" target="_blank" rel="noopener">watsapp</a>
+      <a class="social fb" id="share-fb" href="#" target="_blank" rel="noopener">facebook</a>
+      <a class="social ig" id="share-ig" href="https://www.instagram.com/" target="_blank" rel="noopener">instagram</a>
+    </nav>
+
+    <!-- ============ RESEÑAS ============ -->
+    <section class="seccion" id="resenas" aria-label="Resenas">
+      <h2 class="rotulo" id="resenas-info">texto de informacion de reseñas</h2>
+
+      <div class="resenas-lista" id="lista-resenas">
+        <!-- las resenas las genera app.js -->
+      </div>
+
+    </section>
+
+    <!-- ============ PIE DE PAGINA ============ -->
+    <footer class="pie" id="contacto">
+      <p class="lugar">Cine-pelis · Av. Principal 123 · Lun a Dom 15:00 - 23:00</p>
+      <button class="link-info" id="btn-info" type="button">link +informacion</button>
+    </footer>
+
+  </div>
+
+  <!-- ============ MODAL DE INFORMACION ============ -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <h2 class="modal-titulo" id="modal-titulo">informacion del lugar</h2>
+
+      <ul class="modal-lista">
+        <li><b>direccion:</b> Av. Principal 123, Ciudad</li>
+        <li><b>horario:</b> lunes a domingo, 15:00 - 23:00</li>
+        <li><b>telefono:</b> +00 000 000 000</li>
+        <li><b>correo:</b> hola@cinepelis.com</li>
+        <li><b>como llegar:</b> <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Principal+123" target="_blank" rel="noopener">abrir en google maps</a></li>
+      </ul>
+
+      <button class="btn" id="cerrar-modal" type="button">cerrar</button>
+    </div>
+  </div>
+
+  <noscript>
+    <p style="text-align:center;color:#ef4455;padding:20px;font-family:sans-serif">
+      esta pagina necesita javascript para funcionar
+    </p>
+  </noscript>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

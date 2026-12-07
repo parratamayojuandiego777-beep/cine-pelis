@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cine-pelis - compra tus boletos: dia, hora, comida y pago">
+  <title>Cine-pelis · comprar boletos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="pagina-compra">
+
+  <!-- ============ FONDO DECORATIVO: PEDAZOS DE PELICULA ============ -->
+  <div class="fondo" aria-hidden="true">
+    <span class="fondo-glow"></span>
+    <span class="tira tira-1"></span>
+    <span class="tira tira-2"></span>
+    <span class="tira tira-3"></span>
+    <span class="pedazo pedazo-clapper"></span>
+    <span class="pedazo pedazo-reel"></span>
+    <span class="pedazo pedazo-strip"></span>
+    <span class="pedazo pedazo-ticket"></span>
+    <span class="pedazo pedazo-play"></span>
+    <span class="pedazo pedazo-star"></span>
+  </div>
+
+  <!-- ============ MENU DE COMPRA COMO PAGINA ============ -->
+  <main class="compra-caja">
+    <div class="compra-cab">
+      <a class="volver" href="index.html">&larr; volver a la cartelera</a>
+
+      <h1 class="modal-titulo">comprar boletos</h1>
+
+      <div class="compra-peli-caja">
+        <img class="compra-foto" id="compra-foto" alt="Portada de la película seleccionada" hidden>
+        <div class="compra-datos">
+          <p class="compra-peli" id="compra-peli">-</p>
+          <p class="compra-meta" id="compra-meta">-</p>
+        </div>
+      </div>
+
+      <ol class="pasos" id="pasos">
+        <li class="paso" data-paso="1">1 · dia y hora</li>
+        <li class="paso" data-paso="2">2 · comida</li>
+        <li class="paso" data-paso="3">3 · pagar</li>
+      </ol>
+    </div>
+
+    <p class="msg" id="compra-msg" role="alert"></p>
+
+    <!-- PASO 1: DIA, HORA Y BOLETOS -->
+    <section class="paso-caja" id="paso-1">
+      <p class="paso-rubro">elige el dia</p>
+      <div class="chips" id="dias"><!-- los genera compra.js --></div>
+
+      <p class="paso-rubro">elige la hora</p>
+      <div class="chips" id="horas"><!-- los genera compra.js --></div>
+
+      <p class="paso-rubro">boletos <span class="precio">($75 c/u)</span></p>
+      <div class="stepper">
+        <button class="paso-btn" id="boletos-menos" type="button" aria-label="quitar boleto">&minus;</button>
+        <span class="cantidad" id="boletos-cantidad" aria-live="polite">1</span>
+        <button class="paso-btn" id="boletos-mas" type="button" aria-label="agregar boleto">+</button>
+      </div>
+    </section>
+
+    <!-- PASO 2: COMIDA -->
+    <section class="paso-caja" id="paso-2" hidden>
+      <p class="paso-rubro">comida <span class="precio">opcional</span></p>
+      <div class="comida" id="comida"><!-- los genera compra.js --></div>
+    </section>
+
+    <!-- PASO 3: RESUMEN Y PAGO -->
+    <section class="paso-caja" id="paso-3" hidden>
+      <div class="resumen" id="resumen"><!-- lo genera compra.js --></div>
+
+      <p class="paso-rubro">datos de pago</p>
+      <form class="form-pago" id="form-pago" novalidate>
+        <input class="linea-input" type="text" id="p-titular"
+               placeholder="nombre en la tarjeta" aria-label="nombre en la tarjeta"
+               autocomplete="cc-name" maxlength="30">
+
+        <input class="linea-input" type="text" id="p-numero"
+               placeholder="numero de tarjeta (16 digitos)" aria-label="numero de tarjeta"
+               inputmode="numeric" autocomplete="cc-number" maxlength="19">
+
+        <div class="pago-fila">
+          <input class="linea-input" type="text" id="p-vence"
+                 placeholder="MM/AA" aria-label="vencimiento"
+                 inputmode="numeric" autocomplete="cc-exp" maxlength="5">
+
+          <input class="linea-input" type="text" id="p-cvv"
+                 placeholder="CVV" aria-label="codigo de seguridad"
+                 inputmode="numeric" autocomplete="cc-csc" maxlength="4">
+        </div>
+
+        <p class="msg" id="p-msg" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- LISTO: BOLETO -->
+    <section class="paso-caja" id="paso-ok" hidden>
+      <div class="ticket" id="ticket"><!-- lo genera compra.js --></div>
+      <p class="ticket-nota">presenta este boleto en taquilla · ¡disfruta la funcion!</p>
+    </section>
+
+    <div class="compra-pie">
+      <button class="btn" id="compra-atras" type="button" hidden>atras</button>
+      <button class="btn" id="compra-siguiente" type="button">siguiente</button>
+      <button class="btn" id="compra-pagar" type="button" hidden>pagar</button>
+      <button class="btn" id="compra-cerrar" type="button" hidden>volver a la cartelera</button>
+    </div>
+  </main>
+
+  <noscript>
+    <p style="text-align:center;color:#ef4455;padding:20px;font-family:sans-serif">
+      esta pagina necesita javascript para funcionar
+    </p>
+  </noscript>
+
+  <script src="datos.js"></script>
+  <script src="compra.js"></script>
+</body>
+</html>

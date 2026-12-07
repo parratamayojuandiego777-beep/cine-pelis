@@ -1,0 +1,12 @@
+# Lista blanca: solo se versiona el sitio de Cine-pelis.
+# Todo lo demas (documentos personales, etc.) queda fuera.
+*
+!.gitignore
+!index.html
+!compra.html
+!styles.css
+!app.js
+!datos.js
+!compra.js
+!robots.txt
+!sitemap.xml
