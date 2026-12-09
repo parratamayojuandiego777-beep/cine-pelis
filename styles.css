@@ -77,23 +77,6 @@ body {
     inset 0 0 70px rgba(255, 255, 255, .22);
 }
 
-/* la pestaña levantada de la esquina superior derecha */
-.card::before {
-  content: "";
-  position: absolute;
-  top: -17px;
-  right: 70px;
-  width: 150px;
-  height: 34px;
-  background: var(--panel-bg);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
-  backdrop-filter: blur(26px) saturate(180%);
-  border: var(--linea) solid var(--tinta);
-  border-bottom: none;
-  border-radius: 16px 16px 0 0;
-  box-shadow: 0 -8px 20px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, 1);
-}
-
 /* ============================================================
    CABECERA — titulo centrado, buscador y formas a la derecha
    ============================================================ */
@@ -1336,11 +1319,6 @@ body {
     border-radius: 20px;
   }
 
-  .card::before {
-    right: 30px;
-    width: 110px;
-  }
-
   .header {
     flex-direction: column;
     gap: 16px;
@@ -1433,13 +1411,6 @@ body {
     padding: 28px 14px 22px;
     gap: 26px;
     border-radius: 16px;
-  }
-
-  .card::before {
-    top: -15px;
-    right: 18px;
-    width: 92px;
-    height: 28px;
   }
 
   .titulo {
