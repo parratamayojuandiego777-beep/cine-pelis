@@ -427,7 +427,145 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ------------------------------------------------------------
-   11. INICIO
+   11. CHAT DE DUDAS
+   ------------------------------------------------------------ */
+
+const chatBtn = $("#chat-abrir");
+const chatCaja = $("#chat");
+const chatX = $("#chat-x");
+const chatHilo = $("#chat-hilo");
+const chatSug = $("#chat-sug");
+const chatForm = $("#chat-form");
+const chatInput = $("#chat-input");
+
+const SUGERENCIAS = ["horario", "precio del boleto", "ubicación", "comida", "cómo comprar"];
+
+function normalizar(t) {
+  return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function respuestaPara(pregunta) {
+  const q = normalizar(pregunta);
+
+  if (/(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal)/.test(q)) {
+    return "¡Hola! 👋 Soy el asistente de Cine-pelis. ¿Qué duda tienes? Puedo ayudarte con horarios, precios, ubicación, comida y cómo comprar.";
+  }
+
+  if (/(gracias|te lo agradezco|genial|perfecto)/.test(q)) {
+    return "¡De nada! 😊 Aquí sigo si necesitas otra cosa.";
+  }
+
+  if (/(como compro|comprar|reservar|boletos|pagar|pago|tarjeta)/.test(q)) {
+    return "🛒 Muy fácil: haz clic en la película que te guste de la cartelera y se abre el menú para elegir día, hora, comida y pagar. ¡Todo en 3 pasos!";
+  }
+
+  if (/(horario|abren|cierran|hasta cuando|a que hora|hora)/.test(q)) {
+    return "🕐 Estamos abiertos de lunes a domingo, de 15:00 a 23:00.";
+  }
+
+  if (/(precio|cuesta|cuanto|costo|boleto|entrada)/.test(q)) {
+    return `🎟️ El boleto cuesta $${PRECIO_BOLETO} por persona (puedes elegir hasta 10 en una compra).`;
+  }
+
+  if (/(donde|ubicacion|direccion|llegar|mapa|maps)/.test(q)) {
+    return "📍 Estamos en Av. Principal 123, Ciudad. En el botón «+información» del pie de página está el enlace a Google Maps.";
+  }
+
+  if (/(comida|snack|comer|palomitas|bebida|refresco|combo|nachos)/.test(q)) {
+    const lista = COMIDAS.map((c) => `${c.nombre} $${c.precio}`).join(" · ");
+    return `🍿 Nuestra comida: ${lista}. Se elige en el paso 2 de la compra.`;
+  }
+
+  if (/(pelicula|peliculas|cartelera|estreno)/.test(q)) {
+    return `🎬 Hay ${PELICULAS.length} películas en cartelera. Haz clic en cualquier póster para ver su tráiler y comprar.`;
+  }
+
+  if (/(video|trailer|clip|sonido)/.test(q)) {
+    return "🔊 El video de la función está en la sección de video: se reproduce solo, en bucle y sin sonido, como un anuncio de cine.";
+  }
+
+  if (/(resena|opinion|comentario)/.test(q)) {
+    return "💬 Las reseñas de la comunidad están más abajo, con promedio y estrellas. Las tuyas se borran con el botón rojo de la esquina.";
+  }
+
+  if (/(wifi|baño|baño|estacionamiento|cajero)/.test(q)) {
+    return "Esa duda no la tengo anotada todavía 🤔. Escríbenos por WhatsApp (botón «watsapp» arriba) y te respondemos.";
+  }
+
+  return "🤔 No tengo esa respuesta todavía. Prueba con: horario, precio, ubicación, comida o cómo comprar. También puedes escribirnos por WhatsApp (botón «watsapp» arriba).";
+}
+
+function chatMsg(texto, mio) {
+  const p = document.createElement("p");
+  p.className = "chat-msg" + (mio ? " yo" : "");
+  p.textContent = texto;
+  chatHilo.appendChild(p);
+  chatHilo.scrollTop = chatHilo.scrollHeight;
+}
+
+function chatResponder(pregunta) {
+  window.setTimeout(() => chatMsg(respuestaPara(pregunta), false), 450);
+}
+
+function chatAbrirFn() {
+  const vacio = chatHilo.children.length === 0;
+  chatCaja.hidden = false;
+  chatBtn.setAttribute("aria-expanded", "true");
+
+  if (vacio) {
+    chatMsg("¡Hola! 👋 Soy el asistente de Cine-pelis. Escribe tu duda o elige una sugerencia:", false);
+    chatSug.innerHTML = "";
+    SUGERENCIAS.forEach((s) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chat-chip";
+      b.textContent = s;
+      chatSug.appendChild(b);
+    });
+  }
+
+  chatInput.focus();
+}
+
+function chatCerrarFn() {
+  chatCaja.hidden = true;
+  chatBtn.setAttribute("aria-expanded", "false");
+  chatBtn.focus();
+}
+
+chatBtn.addEventListener("click", () => {
+  if (chatCaja.hidden) chatAbrirFn();
+  else chatCerrarFn();
+});
+
+chatX.addEventListener("click", chatCerrarFn);
+
+chatCaja.addEventListener("click", (e) => {
+  if (e.target === chatCaja) chatCerrarFn();
+});
+
+chatSug.addEventListener("click", (e) => {
+  const chip = e.target.closest(".chat-chip");
+  if (!chip) return;
+  chatMsg(chip.textContent, true);
+  chatResponder(chip.textContent);
+});
+
+chatForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const texto = chatInput.value.trim();
+  if (!texto) return;
+  chatMsg(texto, true);
+  chatInput.value = "";
+  chatResponder(texto);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !chatCaja.hidden) chatCerrarFn();
+});
+
+/* ------------------------------------------------------------
+   12. INICIO
    ------------------------------------------------------------ */
 
 function iniciar() {
